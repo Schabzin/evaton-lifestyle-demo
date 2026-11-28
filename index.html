@@ -21,6 +21,7 @@
             <a href="#book">Book</a>
             <a href="#gallery">Gallery</a>
             <a href="#find-us">Find us</a>
+            <a href="#corporate">Corporate</a>
         </nav>
     </header>
 
@@ -103,6 +104,26 @@
             </div>
         </section>
 
+        <section id="corporate" class="corporate">
+            <h2>Host a corporate event</h2>
+            <p class="corp-intro">Workshops, year-end functions and team days, away from the office.</p>
+            <p class="corp-note">Sample capacities, to be confirmed by Evaton Lifestyle.</p>
+            <table class="corp-table">
+                <thead><tr><th>Set-up</th><th>Seats up to</th></tr></thead>
+                <tbody id="setup-rows"></tbody>
+            </table>
+            <form id="quote-form" novalidate>
+                <label>Company or organisation <input id="q-company" type="text"></label>
+                <label>Event date <input id="q-date" type="date"></label>
+                <label>Room set-up
+                    <select id="q-setup"><option value="">Choose a set-up</option></select>
+                </label>
+                <label>Number of guests <input id="q-guests" type="number" min="1" step="1"></label>
+                <p id="quote-error" class="corp-error" role="alert"></p>
+                <button type="submit" class="btn">Request a quote on WhatsApp</button>
+            </form>
+        </section>
+
         <section id="find-us">
             <h2>Find us</h2>
             <p>1533 Union Rd, Mafatsane, Evaton, 1984</p>
@@ -130,5 +151,7 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="corporate.js"></script>
+    <script src="corporate-ui.js"></script>
 </body>
 </html>

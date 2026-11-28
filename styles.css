@@ -226,3 +226,12 @@ h2 { margin-top: 0; color: var(--water); }
     .hero h1 { font-size: 1.8rem; }
     section { padding: 1.1rem; }
 }
+
+.corporate { background: #f4f8fb; }
+.corp-note { font-size: 0.9rem; color: var(--water); font-style: italic; }
+.corp-table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+.corp-table th, .corp-table td { text-align: left; padding: 0.5rem; border-bottom: 1px solid #d5e1ea; }
+.corp-table th { background: var(--water); color: #fff; }
+#quote-form label { display: block; margin: 0.75rem 0; font-weight: 600; }
+#quote-form input, #quote-form select { display: block; width: 100%; padding: 0.6rem; margin-top: 0.3rem; font-size: 1rem; }
+.corp-error { color: #9b1c1c; font-weight: 600; min-height: 1.2rem; }

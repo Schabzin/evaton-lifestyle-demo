@@ -1,7 +1,4 @@
-// Evaton Lifestyle - Separaka sample site
 
-// ---------- Data ----------
-// Dates are "YYYY-MM-DD". Past events hide themselves automatically.
 const EVENTS = [
     { date: "2026-10-10", title: "Heritage Braai Day", detail: "Braai stands, music, family fun" },
     { date: "2026-10-24", title: "Saturday Pool Party", detail: "DJ by the pool from 12:00" },
@@ -27,20 +24,15 @@ const MAX_GROUP = 200;
 const MAX_DAYS_AHEAD = 365;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-// ---------- Date helpers ----------
-// new Date("2026-10-24") is read as UTC midnight, which can land on the
-// previous day in some time zones. Building it from parts keeps it LOCAL.
 function parseLocalDate(text) {
     const [year, month, day] = text.split("-").map(Number);
     return new Date(year, month - 1, day);
 }
 
-// Strip the clock time so "today" compares as a whole day.
 function startOfDay(date) {
     return new Date(date.getFullYear(), date.getMonth(), date.getDate());
 }
 
-// Math.round absorbs the 1-hour jump on daylight-saving days (not SA, but safe).
 function daysBetween(from, to) {
     return Math.round((startOfDay(to) - startOfDay(from)) / DAY_MS);
 }
@@ -51,7 +43,6 @@ function formatLong(date) {
     });
 }
 
-// "YYYY-MM-DD" for <input type="date"> min/max, in LOCAL time.
 function toInputValue(date) {
     const y = date.getFullYear();
     const m = String(date.getMonth() + 1).padStart(2, "0");
@@ -59,7 +50,6 @@ function toInputValue(date) {
     return `${y}-${m}-${d}`;
 }
 
-// ---------- Events ----------
 function upcomingEvents(events, today) {
     return events
         .map(e => ({ ...e, when: parseLocalDate(e.date) }))
@@ -115,7 +105,6 @@ function showUpcomingEvents(today) {
     });
 }
 
-// ---------- Entry prices ----------
 const rand = new Intl.NumberFormat("en-ZA", {
     style: "currency", currency: "ZAR", maximumFractionDigits: 0,
 });
@@ -136,8 +125,7 @@ function buildEntryTable() {
     }
 }
 
-// ---------- Booking form ----------
-// Returns an error message (string) or null when everything is fine.
+
 function checkBooking(booking, today) {
     if (booking.name === "") return "Please tell us your name.";
     if (booking.dateText === "") return "Please choose a date.";
@@ -196,7 +184,6 @@ function setUpBookingForm() {
     });
 }
 
-// ---------- Start ----------
 showUpcomingEvents(startOfDay(new Date()));
 buildEntryTable();
 setUpBookingForm();
